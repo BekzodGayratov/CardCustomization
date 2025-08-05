@@ -2,15 +2,9 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../models/models.dart';
 
-/// Widget that displays a preview of the customized card
 class CardPreviewWidget extends StatefulWidget {
-  /// Current customization state
   final CardCustomizationState customizationState;
-
-  /// Callback when image position is updated
   final Function(double scale, Offset offset)? onImagePositionChanged;
-
-  /// Whether gesture interactions are enabled
   final bool enableGestures;
 
   const CardPreviewWidget({
@@ -64,14 +58,9 @@ class _CardPreviewWidgetState extends State<CardPreviewWidget> {
         borderRadius: BorderRadius.circular(16),
         child: Stack(
           children: [
-            // Background layer
             _buildBackground(),
-
-            // Blur overlay
             if (widget.customizationState.blurIntensity > 0)
               _buildBlurOverlay(),
-
-            // Card content overlay
             _buildCardContent(),
           ],
         ),
@@ -79,7 +68,6 @@ class _CardPreviewWidgetState extends State<CardPreviewWidget> {
     );
   }
 
-  /// Build the background based on current state
   Widget _buildBackground() {
     final background = widget.customizationState.background;
 
@@ -98,7 +86,6 @@ class _CardPreviewWidgetState extends State<CardPreviewWidget> {
     }
   }
 
-  /// Build solid color background
   Widget _buildColorBackground(Color color) {
     return Container(
       width: double.infinity,
@@ -107,7 +94,6 @@ class _CardPreviewWidgetState extends State<CardPreviewWidget> {
     );
   }
 
-  /// Build gradient background
   Widget _buildGradientBackground(CardBackground background) {
     return Container(
       width: double.infinity,
@@ -123,7 +109,6 @@ class _CardPreviewWidgetState extends State<CardPreviewWidget> {
     );
   }
 
-  /// Build image background with gesture support
   Widget _buildImageBackground(CardBackground background) {
     Widget imageWidget;
 
@@ -189,15 +174,10 @@ class _CardPreviewWidgetState extends State<CardPreviewWidget> {
       width: double.infinity,
       height: double.infinity,
       child: GestureDetector(
-        onScaleStart: (details) {
-          // Store initial values when gesture starts
-        },
+        onScaleStart: (details) {},
         onScaleUpdate: (details) {
           setState(() {
-            // Update scale with constraints
             _currentScale = (_currentScale * details.scale).clamp(0.5, 3.0);
-
-            // Update offset with constraints
             final newOffset = _currentOffset + details.focalPointDelta;
             _currentOffset = Offset(
               newOffset.dx.clamp(-100.0, 100.0),
@@ -233,7 +213,6 @@ class _CardPreviewWidgetState extends State<CardPreviewWidget> {
     );
   }
 
-  /// Build error background when image fails to load
   Widget _buildErrorBackground() {
     return Container(
       width: double.infinity,
@@ -243,7 +222,6 @@ class _CardPreviewWidgetState extends State<CardPreviewWidget> {
     );
   }
 
-  /// Build blur overlay
   Widget _buildBlurOverlay() {
     return BackdropFilter(
       filter: ImageFilter.blur(
@@ -254,7 +232,6 @@ class _CardPreviewWidgetState extends State<CardPreviewWidget> {
     );
   }
 
-  /// Build card content overlay (chip, number, name, etc.)
   Widget _buildCardContent() {
     return Positioned.fill(
       child: Padding(
@@ -262,11 +239,9 @@ class _CardPreviewWidgetState extends State<CardPreviewWidget> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Top row with chip and contactless icon
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                // Chip
                 Container(
                   width: 40,
                   height: 30,
@@ -282,7 +257,6 @@ class _CardPreviewWidgetState extends State<CardPreviewWidget> {
                     ),
                   ),
                 ),
-                // Contactless icon
                 Icon(
                   Icons.wifi,
                   color: Colors.white.withValues(alpha: 0.9),
@@ -293,7 +267,6 @@ class _CardPreviewWidgetState extends State<CardPreviewWidget> {
 
             const Spacer(),
 
-            // Card number
             Text(
               '•••• •••• •••• 1234',
               style: TextStyle(
@@ -306,7 +279,6 @@ class _CardPreviewWidgetState extends State<CardPreviewWidget> {
 
             const SizedBox(height: 16),
 
-            // Bottom row with name and expiry
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
