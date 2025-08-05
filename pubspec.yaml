@@ -31,24 +31,12 @@ dependencies:
   flutter:
     sdk: flutter
 
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
-
-  # State management
   flutter_bloc: ^8.1.6
-
-  # Image handling
   image_picker: ^1.1.2
   image: ^4.2.0
-
-  # Color picker
   flutter_colorpicker: ^1.1.0
-
-  # HTTP requests
   http: ^1.2.2
-
-  # File handling
   path_provider: ^2.1.4
 
 dev_dependencies:
@@ -61,6 +49,9 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^5.0.0
+
+  # BLoC testing
+  bloc_test: ^9.1.7
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
